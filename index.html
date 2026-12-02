@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>關西五天 · 大阪一天 京都四天</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=ZCOOL+KuaiLe&display=swap);
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Noto Sans TC',sans-serif; background: linear-gradient(135deg,#1a2a4a 0%,#2d4a6f 40%,#3d6b8c 100%); min-height:100vh; color:#fff; overflow-x:hidden; }
+  .sky { position:fixed; inset:0; z-index:-1; overflow:hidden; }
+  .cloud { position:absolute; background:rgba(255,255,255,.08); border-radius:50%; animation:drift linear infinite; }
+  @keyframes drift { from{transform:translateX(-120px)} to{transform:translateX(calc(100vw + 120px))} }
+  header { text-align:center; padding:28px 16px 8px; }
+  h1 { font-family:'ZCOOL KuaiLe',cursive; font-size:clamp(1.6rem,5vw,2.6rem); letter-spacing:.08em; text-shadow:0 3px 12px rgba(0,0,0,.4); }
+  .sub { font-size:.85rem; opacity:.75; margin-top:6px; }
+  .map-wrap { position:relative; max-width:720px; margin:12px auto; padding:0 12px; }
+  svg.map { width:100%; height:auto; display:block; filter:drop-shadow(0 8px 24px rgba(0,0,0,.35)); }
+  .pin { cursor:pointer; transition:transform .3s; }
+  .pin:hover { transform:scale(1.25); }
+  .pin text { font-size:13px; fill:#fff; font-weight:700; text-anchor:middle; pointer-events:none; text-shadow:0 1px 3px rgba(0,0,0,.8); }
+  .route-line { fill:none; stroke:#ffd166; stroke-width:3; stroke-dasharray:8 6; animation:dash 2s linear infinite; opacity:.85; }
+  @keyframes dash { to { stroke-dashoffset:-28; } }
+  .day-nav { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; padding:8px 12px 16px; max-width:720px; margin:0 auto; }
+  .day-btn { font-family:'Noto Sans TC',sans-serif; border:none; border-radius:999px; padding:8px 16px; font-size:.8rem; font-weight:500; cursor:pointer; background:rgba(255,255,255,.12); color:#fff; transition:all .25s; }
+  .day-btn:hover { background:rgba(255,255,255,.25); }
+  .day-btn.active { background:#ff6b6b; color:#fff; box-shadow:0 4px 14px rgba(255,107,107,.5); transform:translateY(-2px); }
+  .panel { max-width:720px; margin:0 auto 40px; padding:0 16px; }
+  .scene { background:rgba(255,255,255,.07); backdrop-filter:blur(10px); border-radius:20px; padding:22px 24px; border:1px solid rgba(255,255,255,.15); animation:fadeUp .5s ease; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
+  .scene h2 { font-family:'ZCOOL KuaiLe',cursive; font-size:1.5rem; margin-bottom:4px; }
+  .scene .date { font-size:.8rem; opacity:.7; margin-bottom:14px; }
+  .scene .item { display:flex; gap:12px; margin-bottom:12px; align-items:flex-start; }
+  .scene .icon { font-size:1.4rem; flex-shrink:0; width:28px; text-align:center; }
+  .scene .txt b { display:block; font-size:.95rem; }
+  .scene .txt span { font-size:.78rem; opacity:.75; line-height:1.5; }
+  .tip { margin-top:14px; padding:10px 14px; background:rgba(255,209,102,.15); border-radius:12px; font-size:.78rem; line-height:1.6; border-left:3px solid #ffd166; }
+  .mascot { position:fixed; bottom:18px; right:18px; font-size:2.4rem; animation:bounce 2s ease-in-out infinite; z-index:5; cursor:pointer; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .legend { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; padding:4px 12px 10px; font-size:.7rem; opacity:.8; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px; }
+</style>
+</head>
+<body>
+<div class="sky" id="sky"></div>
+<header>
+  <h1>關西五天</h1>
+  <div class="sub">大阪 1 天 · 京都 4 天 · 2/3（三）→ 2/8（一）· 2/8 晚飛機</div>
+</header>
+<div class="map-wrap">
+<svg class="map" viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a5f8a"/><stop offset="1" stop-color="#1a3d5c"/></linearGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7eb8a0"/><stop offset="1" stop-color="#5a9a7a"/></linearGradient>
+  </defs>
+  <rect width="640" height="340" fill="url(#sea)"/>
+  <path d="M80 60 Q120 40 180 55 Q250 75 300 60 Q360 45 420 70 Q480 95 540 80 Q600 65 620 90 L620 300 Q540 320 460 300 Q380 280 300 305 Q220 330 140 310 Q80 295 60 260 Z" fill="url(#land)"/>
+  <ellipse cx="430" cy="150" rx="70" ry="55" fill="#8fbc8f" opacity=".9"/>
+  <text x="430" y="155" font-size="15" fill="#2d4a2d" font-weight="700" text-anchor="middle">京都</text>
+  <ellipse cx="250" cy="200" rx="85" ry="60" fill="#8fbc8f" opacity=".9"/>
+  <text x="250" y="205" font-size="15" fill="#2d4a2d" font-weight="700" text-anchor="middle">大阪</text>
+  <ellipse cx="150" cy="250" rx="28" ry="16" fill="#c9a86c"/>
+  <text x="150" y="254" font-size="10" fill="#5a4a2a" font-weight="700" text-anchor="middle">關西機場</text>
+  <circle cx="175" cy="235" r="7" fill="#ff6b6b"/>
+  <text x="175" y="222" font-size="10" fill="#ffd166" font-weight="700" text-anchor="middle">臨空Outlet</text>
+  <path class="route-line" d="M250 170 Q340 130 430 150"/>
+  <g class="pin" data-day="1" transform="translate(250,210)"><circle r="14" fill="#ff6b6b"/><text y="5">1</text></g>
+  <g class="pin" data-day="2" transform="translate(430,150)"><circle r="14" fill="#4ecdc4"/><text y="5">2</text></g>
+  <g class="pin" data-day="3" transform="translate(430,150)"><circle r="14" fill="#4ecdc4"/><text y="5">3</text></g>
+  <g class="pin" data-day="4" transform="translate(430,150)"><circle r="14" fill="#4ecdc4"/><text y="5">4</text></g>
+  <g class="pin" data-day="5" transform="translate(430,150)"><circle r="14" fill="#4ecdc4"/><text y="5">5</text></g>
+  <g class="pin" data-day="6" transform="translate(150,250)"><circle r="14" fill="#ffd166"/><text y="5">6</text></g>
+  <text x="320" y="115" font-size="11" fill="#ffd166" font-weight="500">新幹線 / 電車</text>
+  <text x="175" y="275" font-size="10" fill="#ffd166">2/8 早上出發</text>
+</svg>
+</div>
+<div class="legend">
+  <span><i style="background:#ff6b6b"></i>大阪</span>
+  <span><i style="background:#4ecdc4"></i>京都</span>
+  <span><i style="background:#ffd166"></i>機場 / Outlet</span>
+</div>
+<div class="day-nav" id="nav"></div>
+<div class="panel"><div class="scene" id="scene"></div></div>
+<div class="mascot" id="mascot">🦊</div>
+<script>
+const days = [
+  {n:1, title:'抵達大阪', date:'2/3 星期三', color:'#ff6b6b', items:[
+    {icon:'✈️',t:'關西機場 → 南海電鐵到難波',d:'約40分鐘，直達，長輩可坐著不轉車'},
+    {icon:'🏨',t:'飯店放行李',d:'東橫 INN 大阪難波，步行1分鐘到站'},
+    {icon:'🍜',t:'黑門市場 + 道頓堀',d:'海鮮丼早點去，十點多攤位就收；晚餐吃串炸或一風堂'},
+    {icon:'💤',t:'早點回飯店休息',d:'長途飛行後第一晚別排太滿'}
+  ], tip:'爸媽一間、你們一間，都訂可免費取消的方案先卡位。'},
+  {n:2, title:'進京都 · 清水寺', date:'2/4 星期四', color:'#4ecdc4', items:[
+    {icon:'🚄',t:'Haruka 到京都站',d:'75分鐘直達，飯店就在京都站周邊'},
+    {icon:'🏯',t:'清水寺',d:'本殿有自動扶梯，二年坂三年坂慢慢走，沿路洗手間少先上廁所'},
+    {icon:'🍵',t:'晚餐在站前',d:'懷石或定食，不用跑遠'}
+  ], tip:'二月京都氣溫一兩度，長輩戶外站著會吃不消，室內點要排。'},
+  {n:3, title:'平等院 · 宇治', date:'2/5 星期五', color:'#4ecdc4', items:[
+    {icon:'🌿',t:'平等院',d:'庭園有室內座位區，可以坐著看，長輩負擔小'},
+    {icon:'🍵',t:'中村藤吉',d:'抹茶甜點名店，宇治吃午餐加下午茶'},
+    {icon:'🚌',t:'公車來回',d:'不用走路，長輩坐車最輕鬆'}
+  ], tip:'千本鳥居興趣不大的話直接跳過，平等院才是這天的主角。'},
+  {n:4, title:'嵐山', date:'2/6 星期六', color:'#4ecdc4', items:[
+    {icon:'🚂',t:'嵐山小火車',d:'坐著看竹林，不用走路，長輩最推'},
+    {icon:'🍜',t:'午餐在嵐山',d:'河 terrace 邊的店，邊吃邊看風景'},
+    {icon:'🌅',t:'傍晚回市區',d:'京都站附近晚餐，早點休息'}
+  ], tip:'嵐山竹林早上人最少，下午去會擠。'},
+  {n:5, title:'彈性日', date:'2/7 星期日', color:'#4ecdc4', items:[
+    {icon:'🏯',t:'二條城 或 金閣寺',d:'二條城室內區多、有暖房；金閣寺階梯短但有坡'},
+    {icon:'🛍️',t:'或錦市場逛街',d:'邊走邊吃，長輩可以坐著休息區補位'},
+    {icon:'😴',t:'或飯店放空',d:'四天連軸轉，這天休息也很對'}
+  ], tip:'Dcard 共識：行程寧可鬆不能硬撐，長輩連續兩天跑不動就砍。'},
+  {n:6, title:'臨空 Outlet · 回家', date:'2/8 星期一', color:'#ffd166', items:[
+    {icon:'🛍️',t:'臨空 Premium Outlets',d:'10點開到8點，250間品牌，從京都站 Haruka 90分鐘'},
+    {icon:'✈️',t:'回關西機場',d:'Outlet 到機場電車6分鐘，晚上飛機時間充裕'},
+    {icon:'🎌',t:'免稅採買',d:'最後補藥妝或伴手禮'}
+  ], tip:'2/25 才休館，你們這週完全不受影響。'}
+];
+const nav = document.getElementById('nav);
+const scene = document.getElementById('scene);
+let cur = 0;
+function render(i){
+  cur = i;
+  document.querySelectorAll('.day-btn').forEach((b,j)=>b.classList.toggle('active',j===i));
+  const d = days[i];
+  scene.innerHTML = '<h2 style="color:'+d.color+'">Day '+d.n+' · '+d.title+'</h2><div class="date">'+d.date+'</div>' +
+    d.items.map(it=>'<div class="item"><div class="icon">'+it.icon+'</div><div class="txt"><b>'+it.t+'</b><span>'+it.d+'</span></div></div>').join('') +
+    '<div class="tip">💡 '+d.tip+'</div>';
+  document.querySelectorAll('.pin').forEach((p,j)=>p.style.opacity = (j===i|| (i>=1&&i<=4&&j>=1&&j<=4) || (i===5&&j===5)) ? '1':'0.35);
+}
+days.forEach((d,i)=>{ const b=document.createElement('button'); b.className='day-btn'+(i===0?' active':''); b.textContent='Day '+(i+1); b.onclick=()=>render(i); nav.appendChild(b); });
+document.getElementById('mascot').onclick=()=>render((cur+1)%6);
+render(0);
+const sky=document.getElementById('sky);
+for(let i=0;i<7;i++){ const c=document.createElement('div'); c.className='cloud'; const s=40+Math.random()*100; c.style.width=s+'px'; c.style.height=s*0.5+'px'; c.style.top=(Math.random()*80)+'%'; c.style.animationDuration=(25+Math.random()*30)+'s'; c.style.animationDelay=(Math.random()*20)+'s'; sky.appendChild(c); }
+</script>
+</body>
+</html>
